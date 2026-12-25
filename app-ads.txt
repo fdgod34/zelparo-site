@@ -1,5 +1,5 @@
 # app-ads.txt - Zelparo Games (Garden Rush: World Tour)
-# Authorized sellers of the game's ad inventory. Updated 24 November 2026.
+# Authorized sellers of the game's ad inventory. Updated 25 December 2026.
 OWNERDOMAIN=zelparogames.com
 
 # Google AdMob (direct)
@@ -7,6 +7,10 @@ google.com, pub-1902236196129454, DIRECT, f08c47fec0942fa0
 
 # ironSource Ads / Unity LevelPlay (direct)
 ironsrc.com, 698035, DIRECT
+
+# Liftoff Monetize, formerly Vungle (direct)
+vungle.com, 6b2eaa592945c003885a6026, DIRECT, c107d686becd2d77
+liftoff.ai, 6b2eaa592945c003885a6026, DIRECT, c107d686becd2d77
 
 # Unity Ads (direct) and Unity's authorized resellers, as listed in Unity Monetization > Settings > Organization > App-ads.txt
 smartclip.net, 14679, RESELLER
