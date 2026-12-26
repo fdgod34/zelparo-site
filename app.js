@@ -4,11 +4,11 @@ const strings = {
     skip:'Skip to content',navLabel:'Main navigation',navGames:'Our games',navStudio:'The studio',navSupport:'Support',
     heroLabel:'HELLO, WE ARE ZELPARO.',heroLine1:'Little breaks.',heroLine2:'New worlds.',
     heroBody:'A little discovery, a little excitement, and games that make you say “just one more level.”',discover:'Discover our first game',heroNote:'A small beginning. A growing world.',
-    inDevelopment:'IN DEVELOPMENT',firstGame:'OUR FIRST GAME',heroAlt:'A little Garden Rush shop on the Istanbul waterfront',
+    onGooglePlay:'ON GOOGLE PLAY',firstGame:'OUR FIRST GAME',heroAlt:'A little Garden Rush shop on the Istanbul waterfront',
     strip1:'START WITH CURIOSITY.',strip2:'GROW THROUGH PLAY.',strip3:'WITH ZELPARO.',
     gameLabel:'01 / OUR FIRST ADVENTURE',gameGenre:'MOBILE · AREA CAPTURE · DISCOVERY',gameHeading:'Start with a garden.<br>Discover the world.',
     gameBody:'Draw your line, close the loop, and bring a garden back to life. Every completed job is a step towards upgrading your little shop and setting off for a new city.',
-    howLink:'See the transformation',releaseNote:'A new adventure is growing.<br>A release date has not been announced yet.',
+    howLink:'See the transformation',releaseNote:'Garden Rush is now on Google Play.<br><a href="https://play.google.com/store/apps/details?id=com.zelparogames.gardencleaner">Get it for your Android phone</a>',
     homeAlt:'Garden Rush home screen',gameplayAlt:'Actual Garden Rush gameplay screen',homeCaption:'YOUR OWN LITTLE SHOP',playCaption:'YOUR NEXT JOB AWAITS',
     factCities:'DIFFERENT CITIES',factGardens:'GARDENS, FRESH STARTS',factStory:'YOUR GROWING STORY',
     beforeAlt:'An Istanbul garden before restoration',afterAlt:'The same Istanbul garden restored',afterTag:'BACK TO LIFE',beforeTag:'BEFORE',sliderLabel:'Compare the garden before and after',dragHint:'Slide to see the change.',artNote:'In-game garden artwork',
@@ -16,7 +16,7 @@ const strings = {
     step1Title:'Find your path',step1Body:'Leave the safe edge. Trace your own route through the garden.',step2Title:'Reclaim the garden',step2Body:'Close your line and clear an area before the creatures catch you.',step3Title:'Turn a new leaf',step3Body:'Upgrade your shop with your earnings, then move on to new cities.',
     worldLabel:'SAME CURIOSITY. DIFFERENT STREETS.',worldTitle:'Where to next?',worldBody:'From Istanbul to New York.<br>New gardens and a new shop in every city.',citiesLabel:'Cities',cairo:'Cairo',cityNote:'FROM GARDEN RUSH: WORLD TOUR',
     studioLabel:'BEHIND THE GAME',studioTitle:'A good game <br>begins with <br>a little curiosity.',studioBody:'At Zelparo, we build little worlds you will want to come back to.',studioBody2:'Games you can jump into, discover as you play, and watch your progress take shape. Garden Rush: World Tour is our first step. Our journey is just beginning.',
-    supportLabel:'A FEW THINGS YOU MIGHT WONDER',supportTitle:'Something on your mind?',faq1Title:'When can I play Garden Rush?',faq1Body:'The game is in development. We will share the release date and store links here when they are ready.',faq2Title:'Which devices is it being developed for?',faq2Body:'Our first target is Android phones. News about other platforms will be shared here.',faq3Title:'Which languages will be available?',faq3Body:'Garden Rush is being developed in Turkish and English.',faq4Title:'How can I contact player support?',faq4Body:'Write to us at <a href="mailto:support@zelparogames.com">support@zelparogames.com</a>. Account deletion and personal data requests go to this address too.',
+    supportLabel:'A FEW THINGS YOU MIGHT WONDER',supportTitle:'Something on your mind?',faq1Title:'Where can I get Garden Rush?',faq1Body:'The game is on <a href="https://play.google.com/store/apps/details?id=com.zelparogames.gardencleaner">Google Play</a> for Android phones. It is free to download and play; it has ads and optional purchases.',faq2Title:'Which devices can I play on?',faq2Body:'Android phones and tablets. News about other platforms will be shared here.',faq3Title:'Which languages is it in?',faq3Body:'Turkish, English, Spanish, Portuguese, German and French. The game opens in your phone’s language; you can change it in Settings.',faq4Title:'How can I contact player support?',faq4Body:'Write to us at <a href="mailto:support@zelparogames.com">support@zelparogames.com</a>. Account deletion and personal data requests go to this address too.',
     footerLine:'See you at the next little discovery.',footerPlace:'MADE WITH CURIOSITY.',topLabel:'Back to top',privacy:'Privacy',terms:'Terms of service',deleteAccount:'Account deletion'
   }
 };
@@ -63,7 +63,8 @@ document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener
   setLanguage(button.dataset.lang);
   try{localStorage.setItem(languageKey,button.dataset.lang);}catch{}
 }));
-try{if(localStorage.getItem(languageKey)==='en')setLanguage('en');}catch{}
+// A legal page may have kept another language of the game's; this page then speaks English.
+try{const kept=localStorage.getItem(languageKey);if(kept&&kept!=='tr')setLanguage('en');}catch{}
 document.querySelectorAll('[data-city]').forEach((button,index)=>{
   button.addEventListener('click',()=>updateCity(button.dataset.city));
   button.addEventListener('keydown',event=>{
